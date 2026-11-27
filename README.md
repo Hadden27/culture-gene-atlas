@@ -2,19 +2,30 @@
 
 一个轻量 H5 文化取向测试工具：输入出生时间，复用上一阶段生成的 **`bazi-paipan`** 排盘程序得到四柱与十神，再按一套显式规则映射到 Hofstede 五维文化坐标，最后用欧氏距离匹配最接近的三个国家。
 
+**在线访问：** <https://hadden27.github.io/culture-gene-atlas/>
+
 > 本工具仅供文化心理学探索与娱乐，非命理预测。
 
 ![桌面结果](docs/result-desktop.webp)
 
+## 两种运行模式
+
+| 模式 | 入口 | 说明 |
+| --- | --- | --- |
+| GitHub Pages 静态版 | 仓库根目录 `index.html` | 排盘、打分、匹配全部在浏览器完成；无服务器、无需绑卡，永久公网 URL |
+| FastAPI 本地/API 版 | `main.py` + `static/index.html` | 保留 `/api/calc`、隐私中间件和无状态后端；适合本地运行或部署到 Docker/Render |
+
+GitHub Pages 版直接复用 `static/vendor/bazi/` 中的排盘核心，结果与 FastAPI 版一致；生产页面不会把出生时间发送到任何服务器。
+
 ## 技术栈
 
-- **后端**：Python 3.10+ / FastAPI / Pydantic v2
-- **前端**：原生 HTML + CSS + JavaScript，零构建，FastAPI 同源托管
+- **静态部署**：GitHub Pages + 原生 HTML/CSS/JS
+- **可选后端**：Python 3.10+ / FastAPI / Pydantic v2
 - **图表**：ECharts 5.5.1（本地 vendored，不依赖 CDN）
-- **排盘**：调用上一阶段的 `bazi-paipan/src/bazi.js`，历法仍由 `lunar-javascript 1.7.8` 计算
-- **数据**：`data/countries.json`，32 个国家样本
+- **排盘**：上一阶段 `bazi-paipan` 的 JS 核心 + `lunar-javascript 1.7.8`
+- **数据**：`data/countries.json` 与 `static/data/countries.json`，32 个国家样本
 
-选择零构建原生前端是为了让你下载后直接 `uvicorn` 启动，不需要 Node 前端构建链。Node.js 仍然需要，因为排盘适配层要调用上一阶段的 JS 程序。
+静态版无需 Node 构建链，也不需要 FastAPI；FastAPI 版需要 Node.js 执行排盘桥接。
 
 ## 快速开始
 
@@ -93,20 +104,30 @@ python -m uvicorn main:app --no-access-log --port 8000
 http://127.0.0.1:8000/?demo=1&auto=1
 ```
 
-## 永久部署（Render）
+## 正式部署：GitHub Pages（已上线）
 
-仓库已包含 [Dockerfile](Dockerfile) 和 [render.yaml](render.yaml)，部署包是自包含的，不需要同级 `bazi-paipan` 目录。
+**https://hadden27.github.io/culture-gene-atlas/**
 
-1. 在 GitHub 新建一个仓库，把 `culture-radar` 目录作为仓库根目录推送。
-2. 登录 Render，选择 **New → Blueprint**，连接该仓库；Render 会读取 `render.yaml`。
-3. 创建后等待 Docker 构建，访问 Render 提供的 `https://<service>.onrender.com` 地址。
-4. 可以在 Render 后台绑定自己的域名。
+- 仓库：<https://github.com/Hadden27/culture-gene-atlas>
+- Pages 源：`main` 分支根目录
+- 根目录 `index.html` 是静态入口；生产模式使用 `static/js/local-engine.js` 在浏览器内计算，不调用 FastAPI
+- `static/data/countries.json`、`static/vendor/bazi/` 已随仓库发布
+- `.nojekyll` 已加入，避免 GitHub Pages 的 Jekyll 处理静态资源
+
+GitHub Pages 版不需要服务器，也不需要绑卡。更新代码后推送到 `main`，Pages 会自动重新构建。
+
+## 可选：Render（FastAPI 版）
+
+仓库同时保留 [Dockerfile](Dockerfile) 和 [render.yaml](render.yaml)，用于需要真实 `/api/calc` 后端的场景。Render 需要绑定信用卡（即使免费实例），因此当前不作为默认部署。
+
+1. 登录 Render，选择 **New → Blueprint**，连接 GitHub 仓库。
+2. Render 读取 `render.yaml` 后点击 Apply。
+3. 等待 Docker 构建，访问 `https://<service>.onrender.com`。
 
 说明：
 
-- `render.yaml` 默认使用 Free 计划。Free 实例长时间无请求会休眠，首次访问有冷启动；需要真正持续在线可改为付费实例。
+- Render Free 实例长时间无请求会休眠，首次访问有冷启动。
 - 任意支持 Docker 的平台都可以使用同一 `Dockerfile`。
-- Render 会提供稳定的 HTTPS 域名；平台自身的访问日志策略由 Render 管理。
 - 本地临时预览可以使用 Cloudflare Quick Tunnel，但它不是永久部署。
 
 ## 页面与交互
@@ -129,7 +150,9 @@ http://127.0.0.1:8000/?demo=1&auto=1
 
 ## 无状态与隐私
 
-`/api/calc` 是无状态接口：
+GitHub Pages 正式版在浏览器内完成排盘、打分和国家匹配，**不会把出生时间发送到任何服务器**。
+
+FastAPI 版的 `/api/calc` 是无状态接口：
 
 - 出生时间只在当前请求的内存中参与计算，返回 JSON 后即释放
 - 不使用数据库、缓存、队列或文件保存用户数据
@@ -294,26 +317,31 @@ pytest -q
 
 ```text
 culture-radar/
+├─ index.html              GitHub Pages 静态入口（正式部署）
+├─ .nojekyll               关闭 Jekyll
 ├─ main.py                 FastAPI 路由、打分、匹配、解释
 ├─ run.py                  关闭访问日志的本地启动器
 ├─ bazi_bridge.js          Node 桥接：调用内置/同级排盘程序
-├─ Dockerfile              永久部署镜像
+├─ Dockerfile              可选 Render/Docker 部署
 ├─ render.yaml             Render Blueprint
 ├─ requirements.txt
 ├─ requirements-dev.txt
 ├─ data/
-│  └─ countries.json       32 国五维数据
+│  └─ countries.json       FastAPI 用 32 国数据
 ├─ vendor/
-│  └─ bazi/                上一阶段排盘核心（部署用自包含副本）
+│  └─ bazi/                FastAPI 部署用排盘核心
 ├─ static/
-│  ├─ index.html
+│  ├─ index.html           FastAPI 本地/API 入口
+│  ├─ data/countries.json  Pages 用 32 国数据
 │  ├─ css/styles.css
 │  ├─ js/
-│  │  ├─ app.js            表单、API、结果渲染、复制/打印
+│  │  ├─ app.js            表单、API/本地引擎、结果渲染
+│  │  ├─ local-engine.js   GitHub Pages 浏览器端打分与匹配
 │  │  └─ radar.js          ECharts 双雷达图
 │  └─ vendor/
 │     ├─ echarts.min.js
-│     └─ ECHARTS-LICENSE.txt
+│     ├─ ECHARTS-LICENSE.txt
+│     └─ bazi/             Pages 用排盘核心
 ├─ tests/test_api.py
 └─ docs/                   截图
 ```
