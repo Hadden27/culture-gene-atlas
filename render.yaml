@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: culture-gene-atlas
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

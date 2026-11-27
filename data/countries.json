@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "source": "Hofstede 5-D 公开摘要的近似整理（PD / IDV / MAS / UA / LTO）",
+    "scale": "0-100",
+    "note": "国家分数为演示用近似值，保留整数以便计算；不是 Hofstede Insights 官方数据库的逐国权威快照。"
+  },
+  "countries": [
+    {"code": "CN", "name": "中国", "name_en": "China", "flag": "🇨🇳", "region": "东亚", "PD": 80, "IDV": 20, "MAS": 66, "UA": 30, "LTO": 87},
+    {"code": "JP", "name": "日本", "name_en": "Japan", "flag": "🇯🇵", "region": "东亚", "PD": 54, "IDV": 46, "MAS": 95, "UA": 92, "LTO": 88},
+    {"code": "KR", "name": "韩国", "name_en": "South Korea", "flag": "🇰🇷", "region": "东亚", "PD": 60, "IDV": 18, "MAS": 39, "UA": 85, "LTO": 100},
+    {"code": "SG", "name": "新加坡", "name_en": "Singapore", "flag": "🇸🇬", "region": "东南亚", "PD": 74, "IDV": 20, "MAS": 48, "UA": 8, "LTO": 72},
+    {"code": "IN", "name": "印度", "name_en": "India", "flag": "🇮🇳", "region": "南亚", "PD": 77, "IDV": 48, "MAS": 56, "UA": 40, "LTO": 51},
+    {"code": "ID", "name": "印度尼西亚", "name_en": "Indonesia", "flag": "🇮🇩", "region": "东南亚", "PD": 78, "IDV": 14, "MAS": 46, "UA": 48, "LTO": 62},
+    {"code": "VN", "name": "越南", "name_en": "Vietnam", "flag": "🇻🇳", "region": "东南亚", "PD": 70, "IDV": 20, "MAS": 40, "UA": 30, "LTO": 57},
+    {"code": "TH", "name": "泰国", "name_en": "Thailand", "flag": "🇹🇭", "region": "东南亚", "PD": 64, "IDV": 20, "MAS": 34, "UA": 64, "LTO": 32},
+    {"code": "US", "name": "美国", "name_en": "United States", "flag": "🇺🇸", "region": "北美", "PD": 40, "IDV": 91, "MAS": 62, "UA": 46, "LTO": 26},
+    {"code": "CA", "name": "加拿大", "name_en": "Canada", "flag": "🇨🇦", "region": "北美", "PD": 39, "IDV": 80, "MAS": 52, "UA": 48, "LTO": 36},
+    {"code": "MX", "name": "墨西哥", "name_en": "Mexico", "flag": "🇲🇽", "region": "拉丁美洲", "PD": 81, "IDV": 30, "MAS": 69, "UA": 82, "LTO": 24},
+    {"code": "BR", "name": "巴西", "name_en": "Brazil", "flag": "🇧🇷", "region": "拉丁美洲", "PD": 69, "IDV": 38, "MAS": 49, "UA": 76, "LTO": 44},
+    {"code": "AR", "name": "阿根廷", "name_en": "Argentina", "flag": "🇦🇷", "region": "拉丁美洲", "PD": 49, "IDV": 46, "MAS": 56, "UA": 86, "LTO": 24},
+    {"code": "GB", "name": "英国", "name_en": "United Kingdom", "flag": "🇬🇧", "region": "西欧", "PD": 35, "IDV": 89, "MAS": 66, "UA": 35, "LTO": 51},
+    {"code": "DE", "name": "德国", "name_en": "Germany", "flag": "🇩🇪", "region": "西欧", "PD": 35, "IDV": 67, "MAS": 66, "UA": 65, "LTO": 83},
+    {"code": "FR", "name": "法国", "name_en": "France", "flag": "🇫🇷", "region": "西欧", "PD": 68, "IDV": 71, "MAS": 43, "UA": 86, "LTO": 63},
+    {"code": "IT", "name": "意大利", "name_en": "Italy", "flag": "🇮🇹", "region": "南欧", "PD": 50, "IDV": 76, "MAS": 70, "UA": 75, "LTO": 61},
+    {"code": "ES", "name": "西班牙", "name_en": "Spain", "flag": "🇪🇸", "region": "南欧", "PD": 57, "IDV": 51, "MAS": 42, "UA": 86, "LTO": 48},
+    {"code": "SE", "name": "瑞典", "name_en": "Sweden", "flag": "🇸🇪", "region": "北欧", "PD": 31, "IDV": 71, "MAS": 5, "UA": 29, "LTO": 53},
+    {"code": "NL", "name": "荷兰", "name_en": "Netherlands", "flag": "🇳🇱", "region": "西欧", "PD": 38, "IDV": 80, "MAS": 14, "UA": 53, "LTO": 67},
+    {"code": "DK", "name": "丹麦", "name_en": "Denmark", "flag": "🇩🇰", "region": "北欧", "PD": 18, "IDV": 74, "MAS": 16, "UA": 23, "LTO": 35},
+    {"code": "NO", "name": "挪威", "name_en": "Norway", "flag": "🇳🇴", "region": "北欧", "PD": 31, "IDV": 69, "MAS": 8, "UA": 50, "LTO": 44},
+    {"code": "FI", "name": "芬兰", "name_en": "Finland", "flag": "🇫🇮", "region": "北欧", "PD": 33, "IDV": 63, "MAS": 26, "UA": 59, "LTO": 38},
+    {"code": "RU", "name": "俄罗斯", "name_en": "Russia", "flag": "🇷🇺", "region": "东欧", "PD": 93, "IDV": 39, "MAS": 36, "UA": 95, "LTO": 81},
+    {"code": "TR", "name": "土耳其", "name_en": "Turkey", "flag": "🇹🇷", "region": "西亚", "PD": 66, "IDV": 37, "MAS": 45, "UA": 85, "LTO": 46},
+    {"code": "SA", "name": "沙特阿拉伯", "name_en": "Saudi Arabia", "flag": "🇸🇦", "region": "西亚", "PD": 95, "IDV": 25, "MAS": 60, "UA": 80, "LTO": 36},
+    {"code": "ZA", "name": "南非", "name_en": "South Africa", "flag": "🇿🇦", "region": "非洲", "PD": 49, "IDV": 65, "MAS": 63, "UA": 49, "LTO": 34},
+    {"code": "AU", "name": "澳大利亚", "name_en": "Australia", "flag": "🇦🇺", "region": "大洋洲", "PD": 38, "IDV": 90, "MAS": 61, "UA": 51, "LTO": 21},
+    {"code": "NZ", "name": "新西兰", "name_en": "New Zealand", "flag": "🇳🇿", "region": "大洋洲", "PD": 22, "IDV": 79, "MAS": 58, "UA": 49, "LTO": 33},
+    {"code": "PL", "name": "波兰", "name_en": "Poland", "flag": "🇵🇱", "region": "东欧", "PD": 68, "IDV": 60, "MAS": 64, "UA": 93, "LTO": 38},
+    {"code": "CH", "name": "瑞士", "name_en": "Switzerland", "flag": "🇨🇭", "region": "西欧", "PD": 34, "IDV": 68, "MAS": 70, "UA": 58, "LTO": 74},
+    {"code": "AT", "name": "奥地利", "name_en": "Austria", "flag": "🇦🇹", "region": "西欧", "PD": 11, "IDV": 55, "MAS": 79, "UA": 70, "LTO": 60}
+  ]
+}
