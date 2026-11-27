@@ -184,20 +184,29 @@
     els.formError.textContent = '';
 
     try {
-      var response = await fetch('/api/calc', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          birth_time: els.date.value + ' ' + els.time.value,
-          gender: getGender()
-        })
-      });
-      var payload = await response.json().catch(function () {
-        return null;
-      });
-      if (!response.ok) {
-        throw new Error(formatError(payload));
+      var request = {
+        birth_time: els.date.value + ' ' + els.time.value,
+        gender: getGender()
+      };
+      var payload;
+
+      if (window.CultureLocal && typeof window.CultureLocal.calculate === 'function') {
+        // GitHub Pages mode: calculate entirely in the browser.
+        payload = await window.CultureLocal.calculate(request);
+      } else {
+        var response = await fetch('/api/calc', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(request)
+        });
+        payload = await response.json().catch(function () {
+          return null;
+        });
+        if (!response.ok) {
+          throw new Error(formatError(payload));
+        }
       }
+
       state.data = payload;
       state.selectedCountry = 0;
       render(payload);
